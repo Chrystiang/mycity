@@ -21,5 +21,5 @@ modernUI.showHouseSlotsToChoose = function(self, houseId, terrainId)
 			end)
 	end
 	
-	return setmetatable(self, modernUI)
+	return self
 end

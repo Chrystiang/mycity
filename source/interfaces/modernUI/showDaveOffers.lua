@@ -36,5 +36,5 @@ modernUI.showDaveOffers = function(self)
 		players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage('1717f0a6947.png', "~23",	440, y+66 + (i-1)*45, player) -- Item background1
 		players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage(bagItems[offer.item[1]].png, "~24",	435, y+60 + (i-1)*45, player) -- Final Item Image
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

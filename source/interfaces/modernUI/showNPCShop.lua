@@ -181,5 +181,5 @@ modernUI.showNPCShop = function(self, items, npc)
 		updateScrollbar()
 	end
 	showItems()
-	return setmetatable(self, modernUI)
+	return self
 end

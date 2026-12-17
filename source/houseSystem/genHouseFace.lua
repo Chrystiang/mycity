@@ -45,6 +45,7 @@ HouseSystem.genHouseFace = function(self, guest)
 		if v == 2 then
 			if ownerData.houseTerrainAdd[i] > 1 then
 				room.gardens[#room.gardens+1] = {owner = self.houseOwner, timer = os_time(), terrain = i, idx = terrainID, plant = ownerData.houseTerrainPlants[i]}
+				room.nextGardenCheck = 0
 			end
 		end
 	end

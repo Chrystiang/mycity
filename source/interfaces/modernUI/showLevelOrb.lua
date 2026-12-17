@@ -24,5 +24,5 @@ modernUI.showLevelOrb = function(self)
 		end
 		i = i + 1
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

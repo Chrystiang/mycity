@@ -4,12 +4,20 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 	local playerData = players[player]
 	if not playerData then return end
 	if not serverRequest then
-		if players[player].lastCallback.when > os_time()-500 then
-			if players[player].lastCallback.when > os_time()-50 then
-				players[player].lastCallback.when = os_time()
-			end
+		local now = os_time()
+		local bucket = playerData.clickBucket
+		if not bucket then
+			bucket = {tokens = 5, at = now}
+			playerData.clickBucket = bucket
+		end
+		local tokens = bucket.tokens + (now - bucket.at) / 150
+		if tokens > 5 then tokens = 5 end
+		bucket.at = now
+		if tokens < 1 then
+			bucket.tokens = tokens
 			return
 		end
+		bucket.tokens = tokens - 1
 	end
 	players[player].lastCallback.when = os_time()
 
@@ -36,18 +44,22 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 		eventTextAreaCallback(0, player, menu, true)
 	elseif event == 'modernUI' then
 		if args[1] == 'ButtonAction' then
-			local action = playerData._modernUIHistory[tonumber(args[2])][tonumber(args[3])]
-			action.toggleEvent(player, action.args)
+			local history = playerData._modernUIHistory[tonumber(args[2])]
+			local action = history and history[tonumber(args[3])]
+			if not action then return end
+			action.toggleEvent(player, table_unpack(action.args, 1, action.args.n))
 			if action.warningUI then return end
 		elseif args[1] == 'CallbackEvent' then
-			return playerData._modernUIOtherCallbacks[tonumber(args[2])].event(player, playerData._modernUIOtherCallbacks[tonumber(args[2])].callbacks)
+			local callback = playerData._modernUIOtherCallbacks[args[2]]
+			if not callback then return end
+			return callback.event(player, callback.callbacks)
 		end
 
 		local ui_ID = tonumber(args[2])
-		for i = 870, 1200 do
-			removeTextArea(ui_ID..i, player)
-		end
+		if not ui_ID then return end
+		hideTextAreaRange(ui_ID, 870, 1200, player)
 		removeGroupImages(playerData._modernUIImages[ui_ID])
+		playerData._modernUIHistory[ui_ID] = nil
 
 		if args[3] ~= 'errorUI' then
 			for i = 1, #playerData._modernUISelectedItemImages do
@@ -107,7 +119,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 			local npcID = tonumber(args[2])
 			local location = ROOM.playerList[player]
 			local npcRange = playerData._npcsCallbacks.clickArea[npcID]
-			if math_hypo(npcRange[1], npcRange[2], location.x, location.y) <= 60 then
+			if npcRange and location and math_hypo(npcRange[1], npcRange[2], location.x, location.y) <= 100 then
 				local npcName = npcRange[3]
 				local order = gameNpcs.orders.orderList[npcName]
 				if order and order.fulfilled[player] then
@@ -121,7 +133,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 							local npcEmoji = addImage(reactions[random(#reactions)], '!100', npcRange[1]-50, npcRange[2]-70, player)
 							addTimer(function(time)
 								removeImage(npcEmoji)
-							end, 2000, 0)
+							end, 2000, 1)
 
 							job_updatePlayerStats(player, 9)
 							sideQuest_sendTrigger(player, 'deliver', 1)

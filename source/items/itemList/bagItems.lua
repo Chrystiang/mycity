@@ -268,6 +268,7 @@ bagItems = {
 								players[owner].houseTerrainPlants[i] = seed
 								HouseSystem.new(owner):genHouseGrounds()
 								room.gardens[#room.gardens+1] = {owner = owner, timer = os_time(), terrain = i, idx = idx, plant = seed}
+								room.nextGardenCheck = 0
 								local sidequest = sideQuests[players[player].sideQuests[1]].type
 								if string_find(sidequest, 'type:plant') then
 									if string_find(sidequest, 'oliver') and owner == 'Oliver' then

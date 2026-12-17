@@ -55,5 +55,5 @@ modernUI.showATM_Machine = function(self)
 		end, 
 	300, y + 160, 200, 12)
 
-	return setmetatable(self, modernUI)
+	return self
 end

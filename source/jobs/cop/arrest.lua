@@ -34,9 +34,14 @@ arrestPlayer = function(thief, cop, command)
 		quest_updateStep(cop)
 		return
 	else
-		players[thief].timer = addTimer(function(j)
+		local prisonTimer
+		prisonTimer = addTimer(function(j)
 			local time = room.robbing.prisonTimer - j
 			local thiefPosition = ROOM.playerList[thief]
+			if not thiefPosition or not players[thief] then
+				removeTimer(prisonTimer)
+				return
+			end
 
 			showTextArea(98900000000, string.format("<font color='#ffffff'><p align='center'>"..translate('looseMgs', thief), time), thief, 253, 345, 290, nil, 1, 1, 0, true)
 			if j == room.robbing.prisonTimer then
@@ -52,6 +57,7 @@ arrestPlayer = function(thief, cop, command)
 	 			movePlayer(thief, random(8055, 8330), 6400, false)
 	 		end
 		end, 1000, command and 30 or room.robbing.prisonTimer)
+		players[thief].timer = prisonTimer
 	end
 
 	setNightMode(thief, true)

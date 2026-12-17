@@ -95,5 +95,5 @@ modernUI.profileInterface = function(self, target)
 		end
 	end
 
-	return setmetatable(self, modernUI)
+	return self
 end

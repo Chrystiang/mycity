@@ -288,6 +288,11 @@ versionLogs = {
 		banner = '175d2742cad.png',
 		en = '#MyCity!',
 	},
+	['v4.0.0'] = {
+		releaseDate = '17/12/2026', -- dd/mm/yy
+		banner = '175d2742cad.png',
+		en = '#MyCity!',
+	},
 }
 versionLogs['v3.1.1'] = versionLogs['v3.1.0']
 versionLogs['v3.1.2'] = versionLogs['v3.1.1']

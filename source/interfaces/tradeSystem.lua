@@ -217,9 +217,7 @@ tradeSystem.endTrade = function(tradeInfo, cancelled, playerLeft)
 	for player, v in next, tradeInfo.playerImages do
 		removeGroupImages(v)
 		removeTextArea(7100999, player)
-		for i = 800, 999 do
-			removeTextArea((200)..i, player)
-		end
+		hideTextAreaRange(200, 800, 999, player)
 		players[player].isTrading = false
 		players[player].tradeId = nil
 		if cancelled and cancelled ~= player then
@@ -250,7 +248,7 @@ tradeSystem.confirmTrade = function(tradeInfo)
 				end
 			end
 		end
-		savedata(player)
+		savedata(player, true)
 	end
 	local totalAmount = 0
 	for player in next, tradeInfo.tradeData.trading do
@@ -261,7 +259,7 @@ tradeSystem.confirmTrade = function(tradeInfo)
 		if tradeInfo.tradeData.totalItems ~= totalAmount then
 			players[player].bag = table_copy(tradeInfo.tradeData.bagBackup[player][1])
 			players[player].totalOfStoredItems.bag = tradeInfo.tradeData.bagBackup[player][2]
-			savedata(player)
+			savedata(player, true)
 			alert_Error(player, 'trade_title', 'trade_unknownItems')
 		else
 			alert_Error(player, 'trade_title', 'trade_success')

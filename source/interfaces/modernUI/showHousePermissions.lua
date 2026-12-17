@@ -71,5 +71,5 @@ modernUI.showHousePermissions = function(self)
 			buttonAction(i)
 		end, x + 12 + (i-1)*166, y + 175)
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

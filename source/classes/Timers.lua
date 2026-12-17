@@ -46,7 +46,7 @@ do
 			local timer = timerList[id]
 			timer.callback = callback
 			timer.label = label
-			timer.arguments = {...}
+			timer.arguments = {n = select('#', ...), ...}
 			timer.time = ms
 			timer.currentTime = 0
 			timer.currentLoop = 0
@@ -59,7 +59,7 @@ do
 			timerList[id] = {
 				callback = callback,
 				label = label,
-				arguments = {...},
+				arguments = {n = select('#', ...), ...},
 				time = ms,
 				currentTime = 0,
 				currentLoop = 0,
@@ -113,21 +113,21 @@ do
 			id = getTimerId(id)
 		end
 
-		if timerList[id] and timerList[id].isEnabled then
-			timerList[id].isEnabled = false
+		local timer = timerList[id]
+		if timer and timer.isEnabled then
+			timer.isEnabled = false
+			timer.callback = nil
+			timer.arguments = nil
+			timer.label = nil
 			List.pushright(timersPool, id)
 			return true
 		end
 		return false
 	end
 	function clearTimers()
-		local timer
-		repeat
-			timer = List.popleft(timersPool)
-			if timer then
-				table_remove(timerList, timer)
-			end
-		until timer == nil
+		for id = 1, #timerList do
+			removeTimer(id)
+		end
 	end
 	function timersLoop(delay)
 		for id = 1, #timerList do
@@ -137,15 +137,15 @@ do
 					timer.currentTime = timer.currentTime + delay
 					if timer.currentTime >= timer.time then
 						timer.currentTime = 0
-						timer.currentLoop = timer.currentLoop + 1
-						if timer.loops > 0 then
-							if timer.currentLoop >= timer.loops then
-								timer.isComplete = true
-								removeTimer(id)
-							end
+						local currentLoop = timer.currentLoop + 1
+						local callback, arguments = timer.callback, timer.arguments
+						timer.currentLoop = currentLoop
+						if timer.loops > 0 and currentLoop >= timer.loops then
+							timer.isComplete = true
+							removeTimer(id)
 						end
-						if timer.callback ~= nil then
-							timer.callback(timer.currentLoop, table_unpack(timer.arguments))
+						if callback ~= nil then
+							callback(currentLoop, table_unpack(arguments, 1, arguments.n))
 						end
 					end
 				end

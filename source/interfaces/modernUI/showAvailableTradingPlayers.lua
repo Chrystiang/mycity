@@ -29,5 +29,5 @@ modernUI.showAvailableTradingPlayers = function(self)
 			i = i + 1
 		end
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

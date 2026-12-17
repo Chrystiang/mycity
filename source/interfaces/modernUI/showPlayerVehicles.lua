@@ -79,5 +79,5 @@ modernUI.showPlayerVehicles = function(self)
 
 	updateScrollbar()
 	showItems()
-	return setmetatable(self, modernUI)
+	return self
 end

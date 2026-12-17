@@ -63,10 +63,10 @@ modernUI.showPlayerItems = function(self, items, chest)
 
 						removeGroupImages(players[player]._modernUISelectedItemImages[1])
 						for i = 0, 8 do 
-							removeTextArea(id..(990+i), player)
+							hideTextArea(id..(990+i), player)
 						end
 						for ii = 1, 50 do
-							removeTextArea(id..(1000+ii), player)
+							hideTextArea(id..(1000+ii), player)
 						end
 						local description = item_getDescription(itemName, player)
 						if itemName:find('_luckyFlowerSeed') then
@@ -200,7 +200,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 
 									local holdingTimer
 									holdingTimer = addTimer(function()
-										if not playerData.holdingItem then
+										if not playerData.holdingItem or not ROOM.playerList[player] then
 											removeTimer(holdingTimer)
 											return
 										else
@@ -278,7 +278,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 													selectAmount()
 												end)
 											for ii = 1, quanty do
-												removeTextArea(id..(1000+ii), player)
+												hideTextArea(id..(1000+ii), player)
 											end
 										end)
 								end
@@ -298,7 +298,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 			removeGroupImages(players[player]._modernUISelectedItemImages[1])
 			removeGroupImages(players[player]._modernUISelectedItemImages[3])
 			for i = 897, 1020 do 
-				removeTextArea(id..i, player)
+				hideTextArea(id..i, player)
 			end
 			updateScrollbar()
 			showItems()
@@ -322,5 +322,5 @@ modernUI.showPlayerItems = function(self, items, chest)
 		updateScrollbar()
 	end
 	showItems(currentPage)
-	return setmetatable(self, modernUI)
+	return self
 end

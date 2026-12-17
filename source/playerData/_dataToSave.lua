@@ -1,11 +1,27 @@
+flushPendingSaves = function()
+	local now = os_time()
+	for name in next, ROOM.playerList do
+		local playerInfos = players[name]
+		if playerInfos and playerInfos._pendingSave and now - (playerInfos._lastSave or 0) >= 30000 then
+			savedata(name, true)
+		end
+	end
+end
+
 savedata = function(name, forceSave)
 	local playerInfos = players[name]
-	if not playerInfos.dataLoaded then return end
+	if not playerInfos or not playerInfos.dataLoaded then return end
+	if not forceSave then
+		playerInfos._pendingSave = true
+		return
+	end
+	playerInfos._pendingSave = nil
+	playerInfos._lastSave = os_time()
 
-	--[[if true then
+	if true then
 		chatMessage('<R>Stats are not being saved in this room.', name)
 		return
-	end]]
+	end
 	if ROOM.name ~= '*#mytest' then
 		if ROOM.uniquePlayers < room.requiredPlayers then
 			chatMessage('<R>Stats are not saved if the room have less than '..room.requiredPlayers..' players.', name)

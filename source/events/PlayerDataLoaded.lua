@@ -11,6 +11,8 @@ onEvent("PlayerDataLoaded", function(name, data)
 		return
 	end
 
+	if not players[name] or not ROOM.playerList[name] then return end
+
 	if table_find(room.bannedPlayers, name) then
 		return chatMessage('You can not play #mycity anymore.', name)
 	end

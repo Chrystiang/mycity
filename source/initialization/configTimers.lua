@@ -5,9 +5,14 @@ initialization.Timers = function()
 		timersLoop(250)
 	end, 4)
 
+	local lastSyncMinute
 	system.newTimer(function()
-		if tonumber(os_date('%S'))%10 == 0 then
+		local minute = os_date('%M')
+		if minute ~= lastSyncMinute then
+			lastSyncMinute = minute
 			loadPlayerData('Sharpiebot#0000')
 		end
+		flushPendingSaves()
+		cleanupLeftPlayers()
 	end, 1000, true)
 end

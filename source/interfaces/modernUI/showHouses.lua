@@ -107,5 +107,5 @@ modernUI.showHouses = function(self, selectedTerrain)
 				end, i)
 		end
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

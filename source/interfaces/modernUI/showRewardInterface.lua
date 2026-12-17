@@ -12,5 +12,5 @@ modernUI.rewardInterface = function(self, rewards, title, text)
 	end
 	self.title = title 
 	self.text = text
-	return setmetatable(self, modernUI)
+	return self
 end

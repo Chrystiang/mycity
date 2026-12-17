@@ -1,16 +1,58 @@
 showTextArea = function(id, text, player, x, y, width, height, color1, color2, alpha, followPlayer, callback, args)
-	if players[player] and players[player].settings.mirroredMode == 1 then
-		if not text:find('align="center"') and not text:find('align="left"') and not text:find('align="right"') then
+	local playerData = players[player]
+	if playerData and playerData.settings.mirroredMode == 1 then
+		if not text:find('align="center"', 1, true) and not text:find('align="left"', 1, true) and not text:find('align="right"', 1, true) then
 			text = '<p align="right">'..text
-		elseif text:find('align="right"') or text:find("align='right'") then
+		elseif text:find('align="right"', 1, true) or text:find("align='right'", 1, true) then
 			text = text:gsub('right', 'left')
 		end
 	end
-	if callback and players[player] then
-		players[player]._modernUIOtherCallbacks[#players[player]._modernUIOtherCallbacks+1] = {event = callback, callbacks = args}
-		text = '<a href="event:modernUI_CallbackEvent_'..#players[player]._modernUIOtherCallbacks..'">'..text
+	if playerData then
+		local key = tostring(id)
+		playerData._shownTextAreas[key] = true
+		if callback then
+			playerData._modernUIOtherCallbacks[key] = {event = callback, callbacks = args}
+			text = '<a href="event:modernUI_CallbackEvent_'..key..'">'..text
+		else
+			playerData._modernUIOtherCallbacks[key] = nil
+		end
 	end
 	return addTextArea(id, text, player, x, y, width, height, color1, color2, alpha, followPlayer)
+end
+
+hideTextArea = function(id, player)
+	local playerData = players[player]
+	if not playerData then return removeTextArea(id, player) end
+	local key = tostring(id)
+	if not playerData._shownTextAreas[key] then return end
+	playerData._shownTextAreas[key] = nil
+	playerData._modernUIOtherCallbacks[key] = nil
+	return removeTextArea(id, player)
+end
+
+hideTextAreaRange = function(prefix, from, to, player)
+	local playerData = players[player]
+	if not playerData then
+		for i = from, to do
+			removeTextArea(prefix..i, player)
+		end
+		return
+	end
+	prefix = tostring(prefix)
+	local prefixLength = #prefix
+	local toHide = {}
+	for key in next, playerData._shownTextAreas do
+		if key:sub(1, prefixLength) == prefix then
+			local suffix = key:sub(prefixLength + 1)
+			local n = tonumber(suffix)
+			if n and n >= from and n <= to and tostring(n) == suffix then
+				toHide[#toHide+1] = key
+			end
+		end
+	end
+	for i = 1, #toHide do
+		hideTextArea(toHide[i], player)
+	end
 end
 
 showPopup = function(id, player, title, text, x, y, width, height, button, type)

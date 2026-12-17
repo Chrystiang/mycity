@@ -77,5 +77,5 @@ modernUI.questInterface = function(self)
 		end
 	end
 
-	return setmetatable(self, modernUI)
+	return self
 end

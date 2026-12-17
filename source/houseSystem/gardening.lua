@@ -1,22 +1,37 @@
 HouseSystem.gardening = function()
+	local now = os_time()
+	if now < (room.nextGardenCheck or 0) then return end
+	local nextCheck = math.huge
 	for i = #room.gardens, 1, -1 do
 		local v = room.gardens[i]
-		if players[v.owner].houseTerrainAdd[v.terrain] < #HouseSystem.plants[players[v.owner].houseTerrainPlants[v.terrain]].stages then
-			local growingTime = HouseSystem.plants[players[v.owner].houseTerrainPlants[v.terrain]].growingTime*1000
-			if os_time() - v.timer >= growingTime then
-				players[v.owner].houseTerrainAdd[v.terrain] = players[v.owner].houseTerrainAdd[v.terrain]+1
-				v.timer = os_time()
+		local ownerData = players[v.owner]
+		local plant = ownerData and HouseSystem.plants[ownerData.houseTerrainPlants[v.terrain]]
+		if not plant then
+			table_remove(room.gardens, i)
+		elseif ownerData.houseTerrainAdd[v.terrain] < #plant.stages then
+			local growingTime = plant.growingTime*1000
+			local readyAt = v.timer + growingTime
+			if now >= readyAt then
+				ownerData.houseTerrainAdd[v.terrain] = ownerData.houseTerrainAdd[v.terrain]+1
+				v.timer = now
 				HouseSystem.new(v.owner):genHouseGrounds()
 				savedata(v.owner)
+				readyAt = ownerData.houseTerrainAdd[v.terrain] < #plant.stages and now + growingTime or now
+			end
+			if readyAt < nextCheck then
+				nextCheck = readyAt
 			end
 		else
 			local y = 1590
+			local terrain = tonumber(v.terrain)
+			local textAreaId = '-730'..(terrain..tonumber(ownerData.houseData.houseid)*10)
+			local x = ((tonumber(v.idx)-1)%tonumber(v.idx))*1500+738-(175/2)-2 + (terrain-1)*175
 			if v.owner ~= 'Oliver' then
-				showTextArea('-730'..(tonumber(v.terrain)..tonumber(players[v.owner].houseData.houseid)*10), '<a href="event:harvest_'..tonumber(v.terrain)..'"><p align="center"><font size="15">'..translate('harvest', v.owner)..'</font></p></a>', v.owner, ((tonumber(v.idx)-1)%tonumber(v.idx))*1500+738-(175/2)-2 + (tonumber(v.terrain)-1)*175, y+150, 175, 150, 0xff0000, 0xff0000, 0)
+				showTextArea(textAreaId, '<a href="event:harvest_'..terrain..'"><p align="center"><font size="15">'..translate('harvest', v.owner)..'</font></p></a>', v.owner, x, y+150, 175, 150, 0xff0000, 0xff0000, 0)
 			else
-				for ii, vv in next, ROOM.playerList do
-					if players[ii].job == 'farmer' then
-						showTextArea('-730'..(tonumber(v.terrain)..tonumber(players[v.owner].houseData.houseid)*10), '<a href="event:harvest_'..tonumber(v.terrain)..'"><p align="center"><font size="15">'..translate('harvest', ii)..'</font></p></a>', ii, ((tonumber(v.idx)-1)%tonumber(v.idx))*1500+738-(175/2)-2 + (tonumber(v.terrain)-1)*175, y+150, 175, 150, 0xff0000, 0xff0000, 0)
+				for ii in next, ROOM.playerList do
+					if players[ii] and players[ii].job == 'farmer' then
+						showTextArea(textAreaId, '<a href="event:harvest_'..terrain..'"><p align="center"><font size="15">'..translate('harvest', ii)..'</font></p></a>', ii, x, y+150, 175, 150, 0xff0000, 0xff0000, 0)
 					end
 				end
 			end
@@ -24,6 +39,7 @@ HouseSystem.gardening = function()
 			table_remove(room.gardens, i)
 		end
 	end
+	room.nextGardenCheck = nextCheck
 end
 
 HouseSystem.fertilize = function(player, speed)
@@ -51,6 +67,7 @@ HouseSystem.fertilize = function(player, speed)
 							if vv.owner == owner then
 								if vv.terrain == i then
 									vv.timer = vv.timer - (speed * 60000)
+									room.nextGardenCheck = 0
 									local sidequest = sideQuests[players[player].sideQuests[1]].type
 									if string_find(sidequest, 'type:fertilize') then
 										if (sidequest:find('oliver') and owner == 'Oliver') or not string_find(sidequest, 'oliver') then

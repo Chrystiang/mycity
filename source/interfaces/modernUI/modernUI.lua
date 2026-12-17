@@ -1,6 +1,33 @@
 modernUI = {}
 modernUI.__index = modernUI
 
+modernUI.backgrounds = {
+	[120] = {
+		[120] = '172cec377fb.png',
+	},
+	[200] = {
+		[200] = '1729faa10a0.png',
+	},
+	[240] = {
+		[120] = '171d2a2e21a.png',
+		[170] = '1729fb0cb0f.png',
+		[180] = '1729fae409e.png',
+		[220] = '171d28150ea.png',
+	},
+	[310] = {
+		[280] = '171d6f313c8.png',
+	},
+	[380] = {
+		[280] = '17290d6d18e.png',
+	},
+	[520] = {
+		[300] = '171dbed9f91.png',
+	},
+	[800] = {
+		[400] = '175130b40ff.png',
+	},
+}
+
 modernUI.new = function(player, width, height, title, text, errorUI, tag)
 	local playerData = players[player]
 	if not playerData then return end
@@ -44,8 +71,8 @@ end
 modernUI.addButton = function(self, image, toggleEvent, ...)
 	local player = self.player
 	self.buttons[#self.buttons+1] = {image = image}
-	players[player]._modernUIHistory[self.id][#self.buttons] = {toggleEvent = toggleEvent, args = ..., warningUI = true}
-	return setmetatable(self, modernUI)
+	players[player]._modernUIHistory[self.id][#self.buttons] = {toggleEvent = toggleEvent, args = {n = select('#', ...), ...}, warningUI = true}
+	return self
 end
 
 modernUI.build = function(self)
@@ -59,33 +86,8 @@ modernUI.build = function(self)
 	local totalButtons = #self.buttons
 	local buttonAlign = totalButtons > 0 and totalButtons*25 - 10 or 0
 
-	local backgrounds = {
-		[120] = {
-			[120] = '172cec377fb.png',
-		},
-		[200] = {
-			[200] = '1729faa10a0.png',
-		},
-		[240] = {
-			[120] = '171d2a2e21a.png',
-			[170] = '1729fb0cb0f.png',
-			[180] = '1729fae409e.png',
-			[220] = '171d28150ea.png',
-		},
-		[310] = {
-			[280] = '171d6f313c8.png',
-		},
-		[380] = {
-			[280] = '17290d6d18e.png',
-		},
-		[520] = {
-			[300] = '171dbed9f91.png',
-		},
-		[800] = {
-			[400] = '175130b40ff.png',
-		},
-	}
-	local _UI = backgrounds[width][height]
+	local backgrounds = modernUI.backgrounds
+	local _UI = backgrounds[width] and backgrounds[width][height]
 	local backgroundImage = _UI and _UI or error('Invalid modernUI size.')
 	players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage(backgroundImage, "~10", x+10, y, player)
 
@@ -114,7 +116,7 @@ modernUI.build = function(self)
 	for i = 1, totalButtons do
 		createButton(i)
 	end
-	return setmetatable(self, modernUI)
+	return self
 end
 
 modernUI.addConfirmButton = function(self, toggleEvent, buttonText, ...)
@@ -130,6 +132,6 @@ modernUI.addConfirmButton = function(self, toggleEvent, buttonText, ...)
 	showTextArea(id..'932', '', player, x, y, width, height, 0x44662c, 0x44662c, 1, true)
 	showTextArea(id..'933', '<p align="center"><font color="#cef1c3" size="13"><a href="event:modernUI_ButtonAction_'..self.id..'_'..(#self.buttons+1)..'">'..buttonText..'\n', player, x-4, y-4, width+8, height+8, 0xff0000, 0xff0000, 0, true)
 
-	players[player]._modernUIHistory[id][#self.buttons+1] = {toggleEvent = toggleEvent, args = ...}
-	return setmetatable(self, modernUI)
+	players[player]._modernUIHistory[id][#self.buttons+1] = {toggleEvent = toggleEvent, args = {n = select('#', ...), ...}}
+	return self
 end

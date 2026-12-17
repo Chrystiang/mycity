@@ -118,10 +118,11 @@ setPlayerData = function(player)
 		_modernUIHistory = {},
 		_modernUIOpenedTabs = 0,
 		_modernUIOtherCallbacks = {},
+		_shownTextAreas = {},
 		_modernUISelectedItemImages = {{}, {}, {}, {}},
 		-------------------
 		_npcDialogImages= {},
-		_npcsCallbacks 	= {starting = {}, ending = {}, clickArea = {}, questNPCS = {}, formatDialog = {}},
+		_npcsCallbacks 	= {starting = {}, ending = {}, clickArea = {}, talkTo = {}, questNPCS = {}, formatDialog = {}},
 		_npcsAdded		= 0,
 		-------------------
 		playerNameIcons = {level = {}},

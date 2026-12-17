@@ -144,5 +144,5 @@ modernUI.showRecipes = function(self)
 		updateScrollbar()
 	end
 	showItems()
-	return setmetatable(self, modernUI)
+	return self
 end

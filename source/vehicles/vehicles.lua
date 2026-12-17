@@ -64,26 +64,33 @@ drive = function(name, vehicle)
 	playerData.canDrive = true
 	removeCarImages(name)
 
-	local x = vehicleData.x
+	local facingDirection = ROOM.playerList[name].isFacingRight and 1 or 2
+	local mirrorImage = facingDirection == 2
+	local x = vehicleData.x + (mirrorImage and (vehicleData.size and vehicleData.size[1]) or 0)
 	local y = vehicleData.y
-	playerData.carImages[#playerData.carImages+1] = addImage(vehicleData.image, "$"..name, x, y, nil, -1)
-	
+	playerData.carImages[#playerData.carImages+1] = addImage(vehicleData.image, "$"..name, x, y, nil, mirrorImage and -1 or 1)
+
 	removeGroupImages(playerData.carWheels)
 	playerData.carWheels.angle = 0
 
 	if vehicleData.wheels then
-		for index, pos in next, vehicleData.wheels[1] do
-			local wheelID = (direction == 1 and index or (index == 1 and 2 or 1))
+		for index, pos in next, vehicleData.wheels[facingDirection] do
+			local wheelID = (facingDirection == 1 and index or (index == 1 and 2 or 1))
 			local scale_x = vehicleData.wheelsSize[wheelID] / 60
 			local scale_y = vehicleData.wheelsSize[wheelID] / 60
-			playerData.carWheels[#playerData.carWheels+1] = addImage('17870b5a75c.png', '$'..name, pos[1] + vehicleData.x, pos[2] + vehicleData.y, nil, scale_x, scale_y)
+			local wheelX = pos[1] + vehicleData.x + vehicleData.wheelsSize[wheelID]/2
+			local wheelY = pos[2] + vehicleData.y + vehicleData.wheelsSize[wheelID]/2
+			playerData.carWheels[#playerData.carWheels+1] = addImage('17870b5a75c.png', '$'..name, wheelX, wheelY, nil, scale_x, scale_y, 0, 1, .5, .5)
 		end
 	end
 
 	local vehicleMoving
 	vehicleMoving = addTimer(function()
 		local player = players[name]
-		if (not player.canDrive) or (player.selectedCar ~= vehicle) or (player.robbery.arrested) then
+		if not player or not ROOM.playerList[name] then
+			removeTimer(vehicleMoving)
+			return
+		elseif (not player.canDrive) or (player.selectedCar ~= vehicle) or (player.robbery.arrested) then
 			checkIfPlayerIsDriving(name)
 			removeTimer(vehicleMoving)
 			return

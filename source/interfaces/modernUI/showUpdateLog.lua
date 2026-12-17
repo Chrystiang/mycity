@@ -16,9 +16,7 @@ modernUI.showUpdateLog = function(self, badge)
 	addTimer(function()
 		greenButton(200, 0, translate('confirmButton_Play', player), player, 
 			function()
-				for i = 800, 999 do
-					removeTextArea((200)..i, player)
-				end
+				hideTextAreaRange(200, 800, 999, player)
 				eventTextAreaCallback(0, player, 'modernUI_Close_'..id, true)
 				if players[player].dataLoaded then return end
 				loadPlayerData(player)
@@ -36,6 +34,6 @@ modernUI.showUpdateLog = function(self, badge)
 				addImage("1744cf82bac.png", "~5", 705, 365, player)
 			end, 
 		350, 310, 100, 15)
-	end, 4000, 1)
-	return setmetatable(self, modernUI)
+	end, 1000, 1)
+	return self
 end

@@ -344,5 +344,5 @@ modernUI.showHouseSettings = function(self)
 		showFurnitures()
 	end, x, y+30)
 
-	return setmetatable(self, modernUI)
+	return self
 end

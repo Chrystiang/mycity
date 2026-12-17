@@ -9,5 +9,5 @@ modernUI.badgeInterface = function(self, badge)
 	players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage(badges[badge] and badges[badge].png, "~70", 385, 180, player)
 	showTextArea(id..'890', '<p align="center"><i><v>'..desc, player, x+10, y+100, 200, nil, 0, 0x24474, 0, true)
 
-	return setmetatable(self, modernUI)
+	return self
 end

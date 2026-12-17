@@ -134,5 +134,5 @@ modernUI.showSettingsMenu = function(self, donate)
 	else
 		showOptions(4)
 	end
-	return setmetatable(self, modernUI)
+	return self
 end

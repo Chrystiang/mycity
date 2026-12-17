@@ -13,5 +13,5 @@ modernUI.jobInterface = function(self, job)
 
 	showTextArea(id..'884', '<p align="center"><b><font color="#f4e0c5" size="14">'..translate(job, player), player, x+38, y-10, 110, 30, 0xff0000, 0xff0000, 0, true)
 
-	return setmetatable(self, modernUI)
+	return self
 end
