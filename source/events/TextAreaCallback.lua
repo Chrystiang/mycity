@@ -47,16 +47,19 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 			local history = playerData._modernUIHistory[tonumber(args[2])]
 			local action = history and history[tonumber(args[3])]
 			if not action then return end
+			if not serverRequest then Sound.play('click', player) end
 			action.toggleEvent(player, table_unpack(action.args, 1, action.args.n))
 			if action.warningUI then return end
 		elseif args[1] == 'CallbackEvent' then
 			local callback = playerData._modernUIOtherCallbacks[args[2]]
 			if not callback then return end
+			if not serverRequest then Sound.play('click', player) end
 			return callback.event(player, callback.callbacks)
 		end
 
 		local ui_ID = tonumber(args[2])
 		if not ui_ID then return end
+		if not serverRequest and args[1] == 'Close' then Sound.play('close', player) end
 		hideTextAreaRange(ui_ID, 870, 1200, player)
 		removeGroupImages(playerData._modernUIImages[ui_ID])
 		playerData._modernUIHistory[ui_ID] = nil
@@ -172,6 +175,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 		end
 	elseif event == 'collectDroppedItem' then
 		item_collect(tonumber(args[1]), player)
+		Sound.play('pickup', player)
 	elseif event == 'updateBlock' then
 		local blockID = tonumber(args[1])
 		local blockData = Mine.blocks[blockID]
@@ -181,7 +185,9 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 		if math_hypo(x, y, blockData.x, blockData.y) <= Mine.blockLength+Mine.blockLength/2 and not blockData.removed then
 			blockData.life[1] = blockData.life[1] + hit
 			mine_updateBlockLife(blockID)
+			Sound.play('mineHit', player, blockData.x, blockData.y)
 			if blockData.life[1] >= blockData.life[2] then
+				Sound.play('mineBreak', nil, blockData.x, blockData.y)
 				removeGroupImages(blockData.images)
 				if blockData.ore then
 					removeGroupImages(blockData.oreImages)
@@ -266,6 +272,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 			end
 			players[player].place = place
 			checkIfPlayerIsDriving(player)
+			Sound.play('door', player)
 		else
 			alert_Error(player, 'timeOut', 'closed_'..place)
 		end
@@ -364,6 +371,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 		if players[owner].houseTerrainAdd[id] == #crop.stages then
 			addItem(crop.name..'Seed', crop.quantyOfSeeds, player)
 			addItem(crop.name, crop.quantyOfSeeds, player)
+			Sound.play('harvest', player)
 			removeTextArea('-730'..(id..tonumber(players[owner].houseData.houseid)*10), nil)
 			players[owner].houseTerrainAdd[id] = 1
 			players[owner].houseTerrainPlants[id] = 0

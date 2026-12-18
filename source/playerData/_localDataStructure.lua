@@ -137,7 +137,7 @@ setPlayerData = function(player)
 		lastCallback 	= {when = os_time(), callback = nil},
 		lang			= playerLanguage,
 		whenJoined 		= os_time(),
-		settings 		= {mirroredMode = 0, language = playerLanguage, disableTrades = 0},
+		settings 		= {mirroredMode = 0, language = playerLanguage, disableTrades = 0, disableSounds = 0},
 		inRoom 			= false,
 	}
 

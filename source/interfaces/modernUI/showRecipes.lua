@@ -75,6 +75,7 @@ modernUI.showRecipes = function(self)
 							end
 
 							addItem(recipeName, 1, player, nil, true)
+							Sound.play('cook', player)
 
 							if players[player].job == 'chef' then
 								job_updatePlayerStats(player, 10)

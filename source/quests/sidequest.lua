@@ -41,6 +41,7 @@ sideQuest_reward = function(player)
 	end
 
 	giveDiamond(diamonds, player)
+	Sound.play('sideQuest', player)
 
 	local newxp = diamonds * 100
 	modernUI.new(player, 240, 220)

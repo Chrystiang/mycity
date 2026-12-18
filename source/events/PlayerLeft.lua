@@ -46,5 +46,8 @@ onEvent("PlayerLeft", function(player)
 		terrain.guests[player] = nil
 	end
 	dialogs[player] = nil
+	for soundName in next, Sound.list do
+		Sound.lastPlayed[player..soundName] = nil
+	end
 	setPlayerData(player)
 end)

@@ -756,6 +756,7 @@ lang.br = {
 	item_fishAndChips = 'Peixe e Fritas',
 	npcDialog_Lindsey = 'Você deseja vender algum fruto?\nLargue ele próximo a mim para eu estimar um preço.',
 	settings_config_disableTrades = 'Desativar propostas de troca',
+	settings_config_disableSounds = 'Desativar sons',
 	trade_invite_error = '%s não está aceitando pedidos de troca.',
 	tradeSystem_title = 'Sistema de Trocas',
 	txt_openProfile = 'Ver perfil',

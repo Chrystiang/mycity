@@ -12,6 +12,8 @@ arrestPlayer = function(thief, cop, command)
 	end
 
 	checkIfPlayerIsDriving(thief)
+	Sound.play('arrest', thief)
+	Sound.play('arrest', cop)
 	removeGroupImages(players[thief].images)
 	removeTextArea(1012, thief)
 	removeTextArea(5001, thief)

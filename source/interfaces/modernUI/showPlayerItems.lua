@@ -117,6 +117,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 									end
 								end
 								if itemType == 'food' then 
+									Sound.play('eat', player)
 									setLifeStat(player, 1, power * selectedQuanty)
 									setLifeStat(player, 2, hunger * selectedQuanty)
 								elseif itemType == 'holdingItem' then
@@ -230,6 +231,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 									end, 500, 0)
 								else
 									itemData.func(player, selectedQuanty)
+									Sound.play(itemType == 'complementItem' and 'potion' or 'click', player)
 								end
 								local sidequest = sideQuests[players[player].sideQuests[1]].type
 								if string_find(sidequest, 'type:items') then

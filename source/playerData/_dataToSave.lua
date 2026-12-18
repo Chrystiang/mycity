@@ -168,6 +168,7 @@ savedata = function(name, forceSave)
 
 	playerLogs[2][1] = playerInfos.settings.mirroredMode
 	playerLogs[2][3] = playerInfos.settings.disableTrades
+	playerLogs[2][4] = playerInfos.settings.disableSounds or 0
 	for id, v in next, langIDS do 
 		if v == playerInfos.lang then
 			playerLogs[2][2] = id

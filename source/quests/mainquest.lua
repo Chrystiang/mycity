@@ -50,6 +50,7 @@ end
 
 quest_setNewQuest = function(player, syncRewards)
 	if not syncRewards then
+		Sound.play('questDone', player)
 		if _QuestControlCenter[players[player].questStep[1]].reward then
 			_QuestControlCenter[players[player].questStep[1]].reward(player)
 			savedata(player)
@@ -100,6 +101,7 @@ quest_updateStep = function(player)
 	players[player].questLocalData.other = {}
 	players[player].questStep[2] = currentStep + 1
 	players[player].questLocalData.step = 1
+	Sound.play('questStep', player)
 
 	--chatMessage('<CS>[DEBUG]</CS> '..player..' completed a new quest step! Current step: <v>'..playerData.questStep[2])
 	if players[player].questStep[2] == #lang['en'].quests[currentQuest]+1 then			

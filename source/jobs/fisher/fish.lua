@@ -14,6 +14,7 @@ playerFishing = function(name, x, y, biome)
 	end
 
 	player.fishing[1] = true 
+	Sound.play('fishCast', name, x, y)
 	TFM.playEmote(name, 26)
 	player.fishing[3][#player.fishing[3]+1] = addImage(playerStatus.isFacingRight and '170b1daa3ed.png' or '170b1daccfb.png', '$'..name, playerStatus.isFacingRight and 0 or -40, -42)
 
@@ -37,6 +38,7 @@ playerFishing = function(name, x, y, biome)
 			end
 			
 		elseif j == 28 then 
+			Sound.play('fishCatch', name)
 			player.fishing[1] = false
 			TFM.playEmote(name, 9)
 			job_updatePlayerStats(name, 3)

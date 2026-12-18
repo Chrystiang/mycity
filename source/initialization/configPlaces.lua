@@ -22,6 +22,7 @@ initialization.Places = function()
 				function(player)
 					if players[player].place == placeToGo then return end
 					movePlayer(player, placeToGoPosition[1], placeToGoPosition[2], false)
+					Sound.play('door', player)
 					players[player].place = placeToGo
 
 					checkIfPlayerIsDriving(player)

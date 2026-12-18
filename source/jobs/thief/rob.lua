@@ -33,6 +33,7 @@ startRobbery = function(player, character)
 	end, 1000, room.robbing.robbingTimer)
 
 	chatMessage('<j>'..translate('copAlerted', player), player)
+	Sound.play('rob', player)
 	TFM.setNameColor(player, 0xFF0000)
 
 	for _, cop in next, jobs['police'].working do

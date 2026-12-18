@@ -22,6 +22,7 @@ gameNpcs.talk = function(npc, player)
 		dialog[7] = dialog[7]:format(formatDaysRemaining(os_time{day=15, year=2022, month=1}))
 	end
 
+	Sound.play('talk', player)
 	dialogs[player] = {name = npc.name, text = dialog, length = 0, currentPage = 1, running = true, npcID = npc.npcID, isQuest = npc.questDialog}
 	
 	local tbl = players[player]._npcDialogImages

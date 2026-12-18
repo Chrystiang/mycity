@@ -770,6 +770,7 @@ lang.en = {
 	tradeSystem_title = 'Trade System',
 	trade_invite_title = 'Trade Request',
 	settings_config_disableTrades = 'Disable trade requests',
+	settings_config_disableSounds = 'Disable sounds',
 	trade_invite_error = '%s is not accepting trade requests.',
 	txt_openProfile = 'Open profile',
 	profile_fruitsSold = 'Fruits sold',

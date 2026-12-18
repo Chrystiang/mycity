@@ -73,6 +73,7 @@ item_droppedEvent = function(id, player)
 				if math_hypo(ROOM.playerList[player].x, ROOM.playerList[player].y, v.x+20, v.y+20) <= 90 then
 					if players[player].totalOfStoredItems.chest[chestID] + amount > 50 then return chatMessage('<r>'.. translate('chestIsFull', player), player) end
 					item_addToChest(item, amount, player, chestID)
+					Sound.play('chest', player)
 					savedata(player)
 
 					chatMessage('<j>'.. translate('itemAddedToChest', player):format('<vp>'.. translate('item_'..itemName, player) ..'</vp> <CE>('..amount..')</CE>'), player)

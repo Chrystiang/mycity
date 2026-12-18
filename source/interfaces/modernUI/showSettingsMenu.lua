@@ -42,7 +42,7 @@ modernUI.showSettingsMenu = function(self, donate)
 		end 
 		removeGroupImages(players[player]._modernUISelectedItemImages[1])
 		local x = x + 15
-		local y = y + 70
+		local y = y + 90
 		showTextArea(id..'920', '', player, x-1, y-1, 70, 15, 1, 1, 1, true)
 		players[player]._modernUISelectedItemImages[1][#players[player]._modernUISelectedItemImages[1]+1] = addImage(community[selectedLang:lower()], "&26", x+5, y+1, player)
 		showTextArea(id..'921', '<n2>'..selectedLang..'\t↓', player, x+22, y-1, nil, nil, 1, 1, 0, true,
@@ -80,9 +80,10 @@ modernUI.showSettingsMenu = function(self, donate)
 			button(5, 'Mycity Wiki', function(player) chatMessage('<rose>https://transformice.fandom.com/wiki/Mycity', player) end, x+22, y+55, 435, 12)
 		elseif selectedWindow == 2 then
 			buttons = {}
-			showTextArea(id..951, '<font color="#ebddc3" size="13">'..translate('settings_config_lang', player), player, x, y+35, 485, nil, 0xff0000, 0xff0000, 0, true)
+			showTextArea(id..951, '<font color="#ebddc3" size="13">'..translate('settings_config_lang', player), player, x, y+55, 485, nil, 0xff0000, 0xff0000, 0, true)
 			addToggleButton('mirroredMode', translate('settings_config_mirror', player))
 			addToggleButton('disableTrades', translate('settings_config_disableTrades', player))
+			addToggleButton('disableSounds', translate('settings_config_disableSounds', player))
 			addLangSwitch()
 		elseif selectedWindow == 3 then
 			players[player]._modernUISelectedItemImages[1][#players[player]._modernUISelectedItemImages[1]+1] = addImage('17281d1a0f9.png', "~26", 505, y+10, player)

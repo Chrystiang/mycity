@@ -263,6 +263,7 @@ tradeSystem.confirmTrade = function(tradeInfo)
 			alert_Error(player, 'trade_title', 'trade_unknownItems')
 		else
 			alert_Error(player, 'trade_title', 'trade_success')
+			Sound.play('trade', player)
 		end
 	end
 end

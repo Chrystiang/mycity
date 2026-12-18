@@ -106,6 +106,7 @@ bagItems = {
 			addTimer(function()
 				removeImage(imgToRemove)
 				TFM.explosion(x, y, 50, 100, false)
+				Sound.play('explosion', nil, x, y, 80)
 				TFM.displayParticle(10, x, y)
 				if x == 5255 and y == 5200 then -- BANCO
 					if room.bankBeingRobbed then return end
@@ -268,6 +269,7 @@ bagItems = {
 								players[owner].houseTerrainPlants[i] = seed
 								HouseSystem.new(owner):genHouseGrounds()
 								room.gardens[#room.gardens+1] = {owner = owner, timer = os_time(), terrain = i, idx = idx, plant = seed}
+								Sound.play('plant', player)
 								room.nextGardenCheck = 0
 								local sidequest = sideQuests[players[player].sideQuests[1]].type
 								if string_find(sidequest, 'type:plant') then

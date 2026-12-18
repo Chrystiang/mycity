@@ -26,6 +26,12 @@ giveCoin = function(coin, name, work)
 		system.giveEventGift(name, mainAssets.titles.tycoon)
 	end
 
+	if coin > 0 then
+		Sound.play('coin', name)
+	elseif coin < 0 then
+		Sound.play('buy', name)
+	end
+
 	updateCurrencies(name)
 	savedata(name)
 end
@@ -39,6 +45,7 @@ end
 
 giveBadge = function(player, id)
 	if table_find(players[player].badges, id) then return end
+	Sound.play('badge', player)
 
 	players[player].badges[#players[player].badges+1] = id
 
@@ -75,6 +82,7 @@ giveExperiencePoints = function(player, xp)
 
 	if currentXP >= ((currentLEVEL * 2000) + 500) then
 		players[player].level[1] = currentLEVEL + 1
+		Sound.play('levelUp', player)
 		players[player].level[2] = currentXP - ((currentLEVEL * 2000) + 500)
 		modernUI.new(player, 240, 220, translate('newLevel', player), translate('newLevelMessage', player)..'\n\n<p align="center"><font size="40"><CE>'..players[player].level[1])
 			:build()
@@ -104,6 +112,7 @@ setSeasonStats = function(player, stat, quanty)
 end
 
 openBag = function(player)
+	Sound.play('open', player)
 	local Gui = modernUI.new(player, 520, 300, translate('bag', player), nil, nil, 'Bag')
 	if Gui then
 		Gui:addButton('1787e839abd.png', function()
@@ -118,6 +127,7 @@ openBag = function(player)
 end
 
 openProfile = function(player, target)
+	Sound.play('open', player)
 	if not target then target = player end
 	if not players[target].dataLoaded then return end
 	local Gui = modernUI.new(player, 520, 300, '<font size="20">'..target, nil, nil, 'Profile')
@@ -139,6 +149,7 @@ openProfile = function(player, target)
 end
 
 openQuests = function(player)
+	Sound.play('open', player)
 	local Gui = modernUI.new(player, 310, 280, translate('questsName', player), nil, nil, 'Quests')
 	if Gui then
 		Gui:build()
@@ -147,6 +158,7 @@ openQuests = function(player)
 end
 
 openSettings = function(player)
+	Sound.play('open', player)
 	local Gui = modernUI.new(player, 520, 300, nil, nil, 'configMenu', 'Settings')
 	if Gui then
 		Gui:build()
