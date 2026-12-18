@@ -81,10 +81,10 @@ addBankRobbingAssets = function()
 		end
 		if time%2 == 0 then
 			if lightImage then
-				removeImage(lightImage)
+				removeImage(lightImage, false)
 			end
 		else
-			lightImage = addImage('16b9521a7ac.png', '!999999', 5000+66, 4545)
+			lightImage = addImage('16b9521a7ac.png', '!999999', 5000+66, 4545, nil, 1, 1, 0, 1, 0, 0, false)
 		end
 		if time == room.bankRobbingTime then
 			room.bankBeingRobbed = false

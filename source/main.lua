@@ -61,14 +61,16 @@ local savePlayerData= system.savePlayerData
 
 local addNPC		= TFM.addNPC
 local addGround     = TFM.addPhysicObject
-local addImage      = TFM.addImage
+local addImage      = function(imageId, target, x, y, targetPlayer, scaleX, scaleY, rotation, alpha, anchorX, anchorY, fadeIn)
+	return TFM.addImage(imageId, target, x, y, targetPlayer, scaleX or 1, scaleY or 1, rotation or 0, alpha or 1, anchorX or 0, anchorY or 0, fadeIn ~= false)
+end
 local changeSize 	= TFM.changePlayerSize
 local chatMessage 	= TFM.chatMessage
 local killPlayer 	= TFM.killPlayer
 local lowerSyncDelay= TFM.lowerSyncDelay
 local movePlayer    = TFM.movePlayer
 local removeGround  = TFM.removePhysicObject
-local removeImage   = TFM.removeImage
+local removeImage   = function(imageId, fadeOut) return TFM.removeImage(imageId, fadeOut ~= false) end
 local respawnPlayer = TFM.respawnPlayer
 local setPlayerLimit= TFM.setRoomMaxPlayers
 local setPlayerScore= TFM.setPlayerScore

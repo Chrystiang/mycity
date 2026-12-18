@@ -80,7 +80,7 @@ drive = function(name, vehicle)
 			local scale_y = vehicleData.wheelsSize[wheelID] / 60
 			local wheelX = pos[1] + vehicleData.x + vehicleData.wheelsSize[wheelID]/2
 			local wheelY = pos[2] + vehicleData.y + vehicleData.wheelsSize[wheelID]/2
-			playerData.carWheels[#playerData.carWheels+1] = addImage('17870b5a75c.png', '$'..name, wheelX, wheelY, nil, scale_x, scale_y, 0, 1, .5, .5)
+			playerData.carWheels[#playerData.carWheels+1] = addImage('17870b5a75c.png', '$'..name, wheelX, wheelY, nil, scale_x, scale_y, 0, 1, .5, .5, false)
 		end
 	end
 
@@ -110,7 +110,7 @@ drive = function(name, vehicle)
 				if direction == 1 or direction == 2 then
 					local wheels = vehicleData.wheels[direction]
 					local left, right = wheels[1], wheels[2]
-					removeGroupImages(player.carWheels)
+					removeGroupImages(player.carWheels, false)
 					player.carWheels.angle = player.carWheels.angle + math.rad(30 * (direction == 2 and -1 or 1))
 
 					for index, pos in next, wheels do
@@ -119,7 +119,7 @@ drive = function(name, vehicle)
 						local scale_y = vehicleData.wheelsSize[wheelID] / 60
 						local x = pos[1] + vehicleData.x + vehicleData.wheelsSize[wheelID]/2
 						local y = pos[2] + vehicleData.y + vehicleData.wheelsSize[wheelID]/2
-						player.carWheels[#player.carWheels+1] = addImage('17870b5a75c.png', '$'..name, x, y, nil, scale_x, scale_y, player.carWheels.angle, 1, .5, .5)
+						player.carWheels[#player.carWheels+1] = addImage('17870b5a75c.png', '$'..name, x, y, nil, scale_x, scale_y, player.carWheels.angle, 1, .5, .5, false)
 					end
 				end
 			end
@@ -145,9 +145,9 @@ end
 
 removeCarImages = function(player)
 	if not players[player] then return end
-	removeGroupImages(players[player].carImages)
-	removeGroupImages(players[player].carLeds)
-	removeGroupImages(players[player].carWheels)
+	removeGroupImages(players[player].carImages, false)
+	removeGroupImages(players[player].carLeds, false)
+	removeGroupImages(players[player].carWheels, false)
 end
 
 showBoatShop = function(player, shopFloor)

@@ -18,7 +18,7 @@ onEvent("Keyboard", function(player, key, down, x, y)
 				local vehicleImage = vehicleData.image
 				local x = vehicleData.x + (mirrorImage and (vehicleData.size and vehicleData.size[1]) or 0)
 				local y = vehicleData.y
-				playerInfo.carImages[#playerInfo.carImages+1] = addImage(vehicleImage, "$"..player, x, y, nil, mirrorImage and -1 or 1)
+				playerInfo.carImages[#playerInfo.carImages+1] = addImage(vehicleImage, "$"..player, x, y, nil, mirrorImage and -1 or 1, 1, 0, 1, 0, 0, false)
 			
 			elseif key == 3 then
 				playerInfo.currentCar.direction = 0

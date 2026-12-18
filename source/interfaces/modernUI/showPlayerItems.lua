@@ -210,8 +210,8 @@ modernUI.showPlayerItems = function(self, items, chest)
 											y = bagItems[holdingItem].holdingAlign[(isFacingRight and 2 or 1)][2]
 
 											if image ~= holdingImage then
-												removeImage(holdingImage)
-												holdingImage = addImage(image, "$" .. player, x, y)
+												removeImage(holdingImage, false)
+												holdingImage = addImage(image, "$" .. player, x, y, nil, 1, 1, 0, 1, 0, 0, false)
 											end
 											if holdingItem == "bucket" and room.event:find('christmas') then
 												addTimer(function()

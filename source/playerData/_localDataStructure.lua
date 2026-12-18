@@ -124,6 +124,7 @@ setPlayerData = function(player)
 		_npcDialogImages= {},
 		_npcsCallbacks 	= {starting = {}, ending = {}, clickArea = {}, talkTo = {}, questNPCS = {}, formatDialog = {}},
 		_npcsAdded		= 0,
+		_npcDefs		= {},
 		-------------------
 		playerNameIcons = {level = {}},
 		temporaryImages = {jobDisplay = {}},

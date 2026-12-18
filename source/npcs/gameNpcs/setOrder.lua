@@ -74,8 +74,8 @@ gameNpcs.setOrder = function(npcName)
 
 	stopwatchTimer = addTimer(function(time)
 		currentSlice = currentSlice - 1
-		removeImage(stopwatch)
-		stopwatch = addImage(circleSlices[currentSlice], "_1001", 16020, 1577 + currentOrders.index[npcName]*40)
+		removeImage(stopwatch, false)
+		stopwatch = addImage(circleSlices[currentSlice], "_1001", 16020, 1577 + currentOrders.index[npcName]*40, nil, 1, 1, 0, 1, 0, 0, false)
 	end, sliceDuration * 1000, 0)
 
 	addTimer(function(time)

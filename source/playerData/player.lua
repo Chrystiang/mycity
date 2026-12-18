@@ -154,10 +154,10 @@ openSettings = function(player)
 	end
 end
 
-removeGroupImages = function(tbl)
+removeGroupImages = function(tbl, fadeOut)
 	if not tbl then return end
 	for i = 1, #tbl do 
-		removeImage(tbl[i])
+		removeImage(tbl[i], fadeOut)
 		tbl[i] = nil
 	end
 end

@@ -17,8 +17,8 @@ onEvent("PlayerDataLoaded", function(name, data)
 		return chatMessage('You can not play #mycity anymore.', name)
 	end
 
-	if #data > 3000 then 
-		return chatMessage('You have reached your data size limit. Please contact Fofinhoppp#0000 for more informations.\nCurrent data size: <vp>'..#data, name) 
+	if #data > 3000 then
+		chatMessage('<r>[Data] '..name..' data size: '..#data, name)
 	end
 
 	playerData:newPlayer(name, data)
@@ -108,6 +108,10 @@ onEvent("PlayerDataLoaded", function(name, data)
 	end
 
 	players[name].dataLoaded = true
+
+	for npcName, npcDef in next, players[name]._npcDefs do
+		addNPC(npcName, npcDef, name)
+	end
 
 	if players[name].questStep[1] <= questsAvailable then
 		_QuestControlCenter[players[name].questStep[1]].active(name, players[name].questStep[2])

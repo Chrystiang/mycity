@@ -85,7 +85,8 @@ gameNpcs.addCharacter = function(name, image, player, x, y, properties, ...)
 		if properties.look then
 			gameNpcs.characters[name].players[player] = {id = npcID, properties = (...)} 
 
-			addNPC(name:gsub('%$', ''), {
+			local npcName = name:gsub('%$', '')
+			local npcDef = {
 				look = properties.look, 
 				interactive = true, 
 				x = x + 50,
@@ -94,7 +95,9 @@ gameNpcs.addCharacter = function(name, image, player, x, y, properties, ...)
 				lookAtPlayer = properties.lookAtPlayer,
 				title = properties.title,
 				female = properties.female,
-			}, player)
+			}
+			playerData._npcDefs[npcName] = npcDef
+			addNPC(npcName, npcDef, player)
 		else
 			chatMessage("Falta descobrir o visual de <rose>"..name:gsub('%$', '').."</rose>!", player)
 			if color == 'b69efd' then
