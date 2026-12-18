@@ -18,10 +18,6 @@ savedata = function(name, forceSave)
 	playerInfos._pendingSave = nil
 	playerInfos._lastSave = os_time()
 
-	if true then
-		chatMessage('<R>Stats are not being saved in this room.', name)
-		return
-	end
 	if ROOM.name ~= '*#mytest' then
 		if ROOM.uniquePlayers < room.requiredPlayers then
 			chatMessage('<R>Stats are not saved if the room have less than '..room.requiredPlayers..' players.', name)

@@ -2,14 +2,19 @@ leftPlayers = {}
 
 cleanupLeftPlayers = function()
 	local now = os_time()
+	local toClear = {}
 	for name, leftAt in next, leftPlayers do
-		if ROOM.playerList[name] then
-			leftPlayers[name] = nil
-		elseif now - leftAt >= 120000 then
-			leftPlayers[name] = nil
+		if ROOM.playerList[name] or now - leftAt >= 120000 then
+			toClear[#toClear+1] = name
+		end
+	end
+	for i = 1, #toClear do
+		local name = toClear[i]
+		if not ROOM.playerList[name] then
 			players[name] = nil
 			playerData.players[name] = nil
 		end
+		leftPlayers[name] = nil
 	end
 end
 

@@ -3,7 +3,7 @@ initialization.Room = function()
 		room.requiredPlayers = 0
 	elseif ROOM.name:find("@") then
 		TFM.setRoomPassword('')
-		room.requiredPlayers = 4
+		room.requiredPlayers = 2
 	else
 		TFM.setRoomPassword('')
 		if string.match(ROOM.name, "^*#mycity[1-9]$") then

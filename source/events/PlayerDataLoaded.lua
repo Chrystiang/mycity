@@ -110,9 +110,12 @@ onEvent("PlayerDataLoaded", function(name, data)
 
 	players[name].dataLoaded = true
 
-	for npcName, npcDef in next, players[name]._npcDefs do
-		addNPC(npcName, npcDef, name)
-	end
+	addTimer(function()
+		if not players[name] or not ROOM.playerList[name] then return end
+		for npcName, npcDef in next, players[name]._npcDefs do
+			addNPC(npcName, npcDef, name)
+		end
+	end, 1000, 1)
 
 	if players[name].questStep[1] <= questsAvailable then
 		_QuestControlCenter[players[name].questStep[1]].active(name, players[name].questStep[2])
