@@ -291,7 +291,27 @@ versionLogs = {
 	['v4.0.0'] = {
 		releaseDate = '17/12/2026', -- dd/mm/yy
 		banner = '175d2742cad.png',
-		en = '#MyCity!',
+		en = 'The Winter Update!',
+		notes = {
+			en = table.concat({
+				'<rose>Winter is here!</rose> The town is covered in snow and the lake is frozen: walk across it to reach the island.',
+				'',
+				'<rose>New:</rose> Sound effects for buttons, coins, cooking, fishing, quests, level ups and more. You can turn them off in <vp>Settings > Disable sounds</vp>.',
+				'<rose>New:</rose> NPCs now use real Transformice characters with titles. Click on them to talk.',
+				'<rose>New:</rose> Smooth fade animations on images and menus.',
+				'',
+				'<rose>Changes:</rose>',
+				'<li>Rooms now start with 2 players instead of 4.</li>',
+				'<li>Menus and buttons respond faster, and NPC dialogs show instantly.</li>',
+				'<li>Your car now faces the direction you are facing when you start driving.</li>',
+				'<li>Better performance: fewer lag spikes and faster data loading.</li>',
+				'',
+				'<rose>Fixes:</rose>',
+				'<li>Players with large save data can play again.</li>',
+				'<li>NPCs now appear for players who join an ongoing room.</li>',
+				'<li>Many other bug fixes and stability improvements.</li>',
+			}, '\n'),
+		},
 	},
 }
 versionLogs['v3.1.1'] = versionLogs['v3.1.0']

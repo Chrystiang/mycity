@@ -333,49 +333,46 @@ do
 		savePlayerData(name, self:dumpPlayer(name))
 	end
 
+	local function escapeQuotedCommas(str)
+		local parts = {}
+		local pos = 1
+		local quoteStart
+		local i = 1
+		while true do
+			local q = str:find('"', i, true)
+			if not q then break end
+			if q == 1 or str:sub(q-1, q-1) ~= '\\' then
+				if not quoteStart then
+					quoteStart = q
+				else
+					parts[#parts+1] = str:sub(pos, quoteStart-1)
+					parts[#parts+1] = (str:sub(quoteStart, q):gsub(',', '\9'))
+					pos = q + 1
+					quoteStart = nil
+				end
+			end
+			i = q + 1
+		end
+		parts[#parts+1] = str:sub(pos)
+		return table_concat(parts)
+	end
+
 	-- gets the module data and stores it
 	function DataHandler.getModuleData(self, str)
 		local output = {}
+		local rest = {}
+		local pos = 1
 
-		for moduleID, moduleData in string.gmatch(str, '([0-9A-Za-z_]+)=(%b{})') do
-			local texts = self:getTextBetweenQuotes(moduleData:sub(2,-2))
-			for i = 1, #texts do
-				texts[i] = texts[i]:gsub("[%(%)%.%%%+%-%*%?%[%]%^%$]", "%%%0")
-				moduleData = moduleData:gsub(texts[i], texts[i]:gsub(',', '\9'))
-			end
-			output[moduleID] = moduleData
-		end
-
-		for k, v in next, output do
-			str = str:gsub(k..'='..v:gsub('\9', ','):gsub("[%(%)%.%%%+%-%*%?%[%]%^%$]", "%%%0")..',?', '')
-		end
-		return output, str
-	end
-
-	-- get the text between double quotes
-	function DataHandler.getTextBetweenQuotes(self, str)
-		local output = {}
-		local startIndex = 1
-		local symbols = 0
-
-		local ignore = false
-		for i = 1, #str do
-			local char = str:sub(i, i)
-
-			if char == '"' then
-				if str:sub(i-1,i-1) ~= '\\' then
-					if symbols == 0 then
-						startIndex = i
-						symbols = symbols + 1
-					else
-						symbols = symbols - 1
-						if symbols == 0 then
-							output[#output+1] = str:sub(startIndex, i)
-						end
-					end
-				end
+		for startPos, moduleID, moduleData, endPos in string.gmatch(str, '()([0-9A-Za-z_]+)=(%b{})()') do
+			output[moduleID] = escapeQuotedCommas(moduleData)
+			rest[#rest+1] = str:sub(pos, startPos-1)
+			pos = endPos
+			if str:sub(pos, pos) == ',' then
+				pos = pos + 1
 			end
 		end
-		return output
+		rest[#rest+1] = str:sub(pos)
+
+		return output, table_concat(rest)
 	end
 end

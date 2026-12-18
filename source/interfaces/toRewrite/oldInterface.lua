@@ -7,7 +7,7 @@ showTextArea = function(id, text, player, x, y, width, height, color1, color2, a
 			text = text:gsub('right', 'left')
 		end
 	end
-	if playerData then
+	if playerData and playerData._shownTextAreas then
 		local key = tostring(id)
 		playerData._shownTextAreas[key] = true
 		if callback then
@@ -22,7 +22,7 @@ end
 
 hideTextArea = function(id, player)
 	local playerData = players[player]
-	if not playerData then return removeTextArea(id, player) end
+	if not playerData or not playerData._shownTextAreas then return removeTextArea(id, player) end
 	local key = tostring(id)
 	if not playerData._shownTextAreas[key] then return end
 	playerData._shownTextAreas[key] = nil
@@ -32,7 +32,7 @@ end
 
 hideTextAreaRange = function(prefix, from, to, player)
 	local playerData = players[player]
-	if not playerData then
+	if not playerData or not playerData._shownTextAreas then
 		for i = from, to do
 			removeTextArea(prefix..i, player)
 		end

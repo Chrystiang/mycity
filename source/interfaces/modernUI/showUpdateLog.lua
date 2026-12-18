@@ -9,7 +9,13 @@ modernUI.showUpdateLog = function(self, badge)
 	local height = 300
 	showTextArea(id..'876', '', player, 5 - width/2, 0, 400, 400, 0x152d30, 0x152d30, 0, true) showTextArea(id..'877', '', player, 395 + width/2, 0, 400, 400, 0x152d30, 0x152d30, 0, true) showTextArea(id..'878', '', player, 0, 6 - height/2, 800, 200, 0x152d30, 0x152d30, 0, true) showTextArea(id..'879', '', player, 0, 194 + height/2, 800, 200, 0x152d30, 0x152d30, 0, true)
 
-	players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage(versionLogs[version].banner, "~100", 155, 90, player)
+	local notes = versionLogs[version].notes
+	if notes then
+		local text = notes[players[player].lang] or notes.en
+		showTextArea(id..'893', '<font size="12" color="#ebddc3">'..text, player, 160, 92, 480, 205, 0x0c191c, 0x0c191c, 0.85, true)
+	else
+		players[player]._modernUIImages[id][#players[player]._modernUIImages[id]+1] = addImage(versionLogs[version].banner, "~100", 155, 90, player)
+	end
 	showTextArea(id..'891', '<font size="10">'..version, player, 610, 63, nil, nil, 0, 0, 0, true)
 	showTextArea(id..'892', '<p align="center"><font color="#caed87" size="15"><b>'..translate('$VersionName', player), player, 0, 63, 800, nil, 0, 0, 0, true)
 
