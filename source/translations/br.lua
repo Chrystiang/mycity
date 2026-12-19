@@ -216,6 +216,12 @@ lang.br = {
 		[42] = 'Perca %s de fome.', -- Lose [Amount] of hunger.
 		[43] = 'Recupere %s de energia.', -- Recover [Amount] of energy.
 		[44] = 'Perca %s de energia.', -- Lose [Amount] of energy.
+		[45] = 'Cozinhe %s pratos com peixe.',
+		[46] = 'Pesque %s sapos na ponte.',
+		[47] = 'Entregue %s pedidos à noite.',
+		[48] = 'Roube %s pessoas diferentes.',
+		[49] = 'Venda cristais no valor de %s moedas.',
+		[50] = 'Gaste %s diamantes.',
 	},
 	profile_coins = 'Moedas',
 	profile_spentCoins = 'Moedas Gastas',

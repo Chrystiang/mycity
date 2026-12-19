@@ -104,6 +104,7 @@ sideQuest_new = function(player, specificQuest)
 	players[player].sideQuests[2] = 0
 	players[player].sideQuests[7] = type(sideQuests[nextQuest].amount) == "table" and sideQuests[nextQuest].amount[random(#sideQuests[nextQuest].amount)] or nil
 	players[player].sideQuests[8] = sideQuests[nextQuest].extraData and sideQuests[nextQuest].extraData() or nil
+	players[player].robbedNPCs = nil
 
 	savedata(player)
 end

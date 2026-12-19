@@ -237,6 +237,36 @@ sideQuests = {
 		amount = {20, 60, 150},
 		points = {1, 2, 3},
 	},
+	[45] = { -- Cook [Amount] dishes with fish
+		type = 'cookWithFish',
+		amount = {2, 3, 5},
+		points = {2, 3, 5},
+	},
+	[46] = { -- Catch [Amount] frogs at the bridge
+		type = 'frogAtBridge',
+		amount = {1, 2, 3},
+		points = {1, 2, 3},
+	},
+	[47] = { -- Deliver [Amount] orders at night
+		type = 'nightDelivery',
+		amount = {1, 2, 3},
+		points = {3, 5, 7},
+	},
+	[48] = { -- Rob [Amount] different people
+		type = 'stealVariety',
+		amount = 3,
+		points = 6,
+	},
+	[49] = { -- Sell crystals worth [Amount] coins
+		type = 'crystalSalesValue',
+		amount = {1000, 3000, 6000},
+		points = {2, 4, 7},
+	},
+	[50] = { -- Spend [Amount] diamonds
+		type = 'diamondSpending',
+		amount = {10, 30, 60},
+		points = {1, 2, 4},
+	},
 }
 
 for i, v in next, sideQuests do

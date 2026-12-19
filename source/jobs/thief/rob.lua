@@ -20,6 +20,12 @@ startRobbery = function(player, character)
 		elseif j == room.robbing.robbingTimer then 
 			sideQuest_sendTrigger(player, 'rob', 1)
 			sideQuest_sendTrigger(player, 'rob_npc', 1, character)
+			local robbed = players[player].robbedNPCs or {}
+			players[player].robbedNPCs = robbed
+			if not robbed[character] then
+				robbed[character] = true
+				sideQuest_sendTrigger(player, 'stealVariety', 1)
+			end
 
 			players[player].robbery.robbing = false
 			removeTimer(players[player].timer)

@@ -51,6 +51,9 @@ playerFishing = function(name, x, y, biome)
 			randomseed(os_time())
 			local willFish = room.fishing.biomes[biome].fishes[rarityFished][random(#room.fishing.biomes[biome].fishes[rarityFished])]
 			local willFishInfo = bagItems[willFish]
+			if biome == 'bridge' and willFish == 'fish_Frog' then
+				sideQuest_sendTrigger(name, 'frogAtBridge', 1)
+			end
 
 			addItem(willFish, 1, name, nil, true)
 

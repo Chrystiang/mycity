@@ -123,6 +123,7 @@ item_droppedEvent = function(id, player)
 				if item:find('crystal_') then
 					job_updatePlayerStats(player, bagItems[item].jobStatID, amount)
 					sideQuest_sendTrigger(player, "sell_crystal", amount)
+					sideQuest_sendTrigger(player, "crystalSalesValue", bagItems[item].price * amount)
 				end
 			end
 		end

@@ -480,6 +480,12 @@ lang.en = {
 		[42] = 'Lose %s of hunger.', -- Lose [Amount] of hunger.
 		[43] = 'Recover %s of energy.', -- Recover [Amount] of energy.
 		[44] = 'Lose %s of energy.', -- Lose [Amount] of energy.
+		[45] = 'Cook %s dishes with fish.',
+		[46] = 'Catch %s frogs at the bridge.',
+		[47] = 'Deliver %s orders at night.',
+		[48] = 'Rob %s different people.',
+		[49] = 'Sell crystals worth %s coins.',
+		[50] = 'Spend %s diamonds.',
 	},
 	profile_coins = 'Coins',
 	profile_spentCoins = 'Spent Coins',
