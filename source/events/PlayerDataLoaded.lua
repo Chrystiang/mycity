@@ -128,20 +128,28 @@ onEvent("PlayerDataLoaded", function(name, data)
 	updateCurrencies(name)
 	showCarShop(name)
 	sideQuest_update(name, 0)
-	HouseSystem.new(name):loadTerrains()
+	local joinData = players[name]
+	addTimer(function()
+		if players[name] ~= joinData or not ROOM.playerList[name] then return end
+		HouseSystem.new(name):loadTerrains()
+	end, 300, 1)
 	players[name].blockScreen = false
 	for i = 1, 2 do
 		showLifeStats(name, i)
 	end
 
-	for i, v in next, ROOM.playerList do
-		if players[i].roomLog then
-			chatMessage('<g>[•][roomLog] '..name..' joined the room.', i)
+	addTimer(function()
+		if players[name] ~= joinData or not ROOM.playerList[name] then return end
+		for i in next, ROOM.playerList do
+			if players[i] and players[i].level then
+				if players[i].roomLog then
+					chatMessage('<g>[•][roomLog] '..name..' joined the room.', i)
+				end
+				generateLevelImage(i, players[i].level[1], name)
+				generateLevelImage(name, players[name].level[1], i)
+			end
 		end
-		local level = players[i].level[1]
-		generateLevelImage(i, level, name)
-		generateLevelImage(name, players[name].level[1], i)
-	end
+	end, 600, 1)
 	job_updatePlayerStats(name, 1, 0)
 	if ROOM.playerList['Fofinhoppp#0000'] then
 		giveBadge(name, 1)

@@ -21,14 +21,15 @@ startRoom = function()
 
 		removeTimer(room.temporaryTimer)
 		if room.gameLoadedTimes == 1 then 
-			for i = 1, 2 do 
-				gameNpcs.setOrder(table_randomKey(gameNpcs.orders.canOrder))
-			end
-
 			addTimer(function()
+				local delay = 0
 				for player in next, ROOM.playerList do
-					players[player].timePlayed = players[player].timePlayed + 1
-					updateLifeBar(player)
+					delay = delay + 400
+					addTimer(function()
+						if not players[player] or not ROOM.playerList[player] then return end
+						players[player].timePlayed = (players[player].timePlayed or 0) + 1
+						updateLifeBar(player)
+					end, delay, 1)
 				end
 			end, 60000, 0)
 
