@@ -38,7 +38,7 @@ modernUI.showSettingsMenu = function(self, donate)
 	local selectedLang = players[player].lang:upper()
 	local function addLangSwitch()
 		for i = 0, 20 do 
-			removeTextArea(id..(920+i), player)
+			hideTextArea(id..(920+i), player)
 		end 
 		removeGroupImages(players[player]._modernUISelectedItemImages[1])
 		local x = x + 15
@@ -123,10 +123,10 @@ modernUI.showSettingsMenu = function(self, donate)
 				if i == selectedWindow then return end
 				removeGroupImages(players[player]._modernUISelectedItemImages[1])
 				for i = 0, 3 do 
-					removeTextArea(id..(985+i), player)
+					hideTextArea(id..(985+i), player)
 				end
 				for i = 899, 959 do 
-					removeTextArea(id..i, player)
+					hideTextArea(id..i, player)
 				end
 				showOptions(i)
 			end, x + (i-1)*167, y + 197)

@@ -17,27 +17,82 @@ local circleSlices = {
 
 local currentOrders = {
 	images = {},
+	playerImages = {},
 	orders = {},
 	index  = {},
+	stopwatches = {},
 }
 
+local stopwatchFullImage = '174082ea765.png'
+
+local function drawStopwatch(npc)
+	local stopwatch = currentOrders.stopwatches[npc]
+	if not stopwatch then return end
+	if stopwatch.image then
+		removeImage(stopwatch.image, false)
+	end
+	local row = currentOrders.index[npc] or 0
+	local image = stopwatch.slice >= 14 and stopwatchFullImage or circleSlices[stopwatch.slice]
+	stopwatch.image = image and addImage(image, "_1001", 16020, 1577 + row*40, nil, 1, 1, 0, 1, 0, 0, false) or nil
+end
+
 showDishOrders = function(target)
-	if not target then
+	if target then
+		removeGroupImages(currentOrders.playerImages[target])
+		currentOrders.playerImages[target] = {}
+	else
 		removeGroupImages(currentOrders.images)
+		for player, list in next, currentOrders.playerImages do
+			removeGroupImages(list)
+		end
+		currentOrders.playerImages = {}
 	end
 
+	local list = target and currentOrders.playerImages[target] or currentOrders.images
 	local counter = 0
 	for npc, order in next, currentOrders.orders do
-		currentOrders.images[#currentOrders.images+1] = addImage(bagItems[order].png, "_1000", 15900, 1560+counter*40, target)
+		list[#list+1] = addImage(bagItems[order].png, "_1000", 15900, 1560+counter*40, target)
 		showTextArea(4444441+counter, npc, target, 15940, 1575+counter*40, nil, nil, 1, 1, 0)
-		currentOrders.index[npc] = counter
+		if not target then
+			currentOrders.index[npc] = counter
+		end
 		counter = counter + 1
+	end
+	if not target then
+		for i = counter, counter + 2 do
+			removeTextArea(4444441+i)
+		end
+		for npc in next, currentOrders.stopwatches do
+			drawStopwatch(npc)
+		end
+	end
+end
+
+local function pickNextOrder()
+	local candidates = {}
+	for npc, place in next, gameNpcs.orders.canOrder do
+		local placeData = places[place]
+		local opened = placeData and placeData.opened or '-'
+		if opened == '-' or checkGameHour(opened) then
+			candidates[#candidates+1] = npc
+		end
+	end
+	if #candidates == 0 then return nil end
+	return candidates[random(#candidates)]
+end
+
+local function scheduleNextOrder()
+	local nextOrder = pickNextOrder()
+	if nextOrder then
+		gameNpcs.setOrder(nextOrder)
+	else
+		addTimer(scheduleNextOrder, 30000, 1)
 	end
 end
 
 gameNpcs.setOrder = function(npcName)
 	local npc = gameNpcs.characters[npcName]
-	local image = npc.image
+	if not npc then return scheduleNextOrder() end
 	local type = npc.type
 	local x = npc.x
 	local y = npc.y
@@ -48,62 +103,54 @@ gameNpcs.setOrder = function(npcName)
 
 	character.orderList[npcName] = {order = order, fulfilled = {}}
 	character.canOrder[npcName] = nil
-	removeGroupImages(character.trashImages)
 	currentOrders.orders[npcName] = order
+	currentOrders.stopwatches[npcName] = {slice = 14}
 
 	showDishOrders()
 
 	local images = character.orderList[npcName].fulfilled
-	local function addDataToPlayer(player)
+	for _, player in next, jobs['chef'].working do
 		images[player] = {
 			icons = {
-				addImage('171c7ac4232.png', type.."1000", x, y-20, player), 
+				addImage('171c7ac4232.png', type.."1000", x, y-20, player),
 				addImage(bagItems[order].png, type.."1000", x+25, y-20, player),
 			},
 			completed = false,
 		}
 	end
-	for _, player in next, jobs['chef'].working do
-		addDataToPlayer(player)
-	end
 
-	local currentSlice = 14
-	local sliceDuration = math.ceil(orderTime/14)
-	local stopwatch = addImage('174082ea765.png', "_1001", 16020, 1577 + currentOrders.index[npcName]*40)
-	local stopwatchTimer
+	local sliceDuration = floor(orderTime/14)
+	local stopwatchTimer = addTimer(function()
+		local stopwatch = currentOrders.stopwatches[npcName]
+		if not stopwatch or stopwatch.slice <= 1 then return end
+		stopwatch.slice = stopwatch.slice - 1
+		drawStopwatch(npcName)
+	end, sliceDuration * 1000, 13)
 
-	stopwatchTimer = addTimer(function(time)
-		currentSlice = currentSlice - 1
-		removeImage(stopwatch, false)
-		stopwatch = addImage(circleSlices[currentSlice], "_1001", 16020, 1577 + currentOrders.index[npcName]*40, nil, 1, 1, 0, 1, 0, 0, false)
-	end, sliceDuration * 1000, 0)
-
-	addTimer(function(time)
-		local images = character.orderList[npcName].fulfilled
-		for player, k in next, images do 
-			if not k.completed then
-				removeGroupImages(k.icons)
+	addTimer(function()
+		local orderData = character.orderList[npcName]
+		if orderData then
+			for player, k in next, orderData.fulfilled do
+				if not k.completed then
+					removeGroupImages(k.icons)
+				end
 			end
 		end
 		character.orderList[npcName] = nil
 		character.canOrder[npcName] = place
-		local nextOrder
-		while true do
-			nextOrder = table_randomKey(character.canOrder)
-			--chatMessage('<CS>Trying to choose '..nextOrder)
-			local isOpened = places[character.canOrder[nextOrder]].opened
-			if checkGameHour(isOpened) or isOpened == '-' then
-				--chatMessage('<rose>'..character.canOrder[nextOrder]..' is opened!')
-				break
-			end
-			--chatMessage('<rose>'..character.canOrder[nextOrder]..' is closed!')
-		end
-		--chatMessage('<FC>'..nextOrder..' was chosen!')
-		removeImage(stopwatch)
+
 		removeTimer(stopwatchTimer)
+		local stopwatch = currentOrders.stopwatches[npcName]
+		if stopwatch and stopwatch.image then
+			removeImage(stopwatch.image)
+		end
+		currentOrders.stopwatches[npcName] = nil
 		currentOrders.index[npcName] = nil
 		currentOrders.orders[npcName] = nil
 
-		gameNpcs.setOrder(nextOrder)
+		showDishOrders()
+		scheduleNextOrder()
 	end, orderTime * 1000, 1)
 end
+
+gameNpcs.startNextOrder = scheduleNextOrder

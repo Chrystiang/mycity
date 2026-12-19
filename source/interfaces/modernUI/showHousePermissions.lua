@@ -31,7 +31,7 @@ modernUI.showHousePermissions = function(self)
 									if room.terrains[terrainID].settings.permissions[user] == _ then return end
 									room.terrains[terrainID].settings.permissions[user] = _
 									for i = 930, 934 do
-										removeTextArea(id..i, player)
+										hideTextArea(id..i, player)
 									end
 									if _ == -1 then
 										if room.terrains[terrainID].guests[user] then 

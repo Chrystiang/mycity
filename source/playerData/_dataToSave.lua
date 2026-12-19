@@ -20,7 +20,7 @@ savedata = function(name, forceSave)
 	playerInfos._lastSave = os_time()
 
 	if ROOM.name ~= '*#mytest' then
-		if ROOM.uniquePlayers < room.requiredPlayers then
+		if ROOM.uniquePlayers < room.requiredPlayers and os_time() - (room.enoughPlayersAt or 0) > 60000 then
 			chatMessage('<R>Stats are not saved if the room have less than '..room.requiredPlayers..' players.', name)
 			return
 		elseif ROOM.passwordProtected then

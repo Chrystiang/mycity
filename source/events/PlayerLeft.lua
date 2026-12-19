@@ -23,7 +23,7 @@ onEvent("PlayerLeft", function(player)
 	leftPlayers[player] = os_time()
 	if room.isInLobby then return end
 	local playerData = players[player]
-	if playerData.trading then
+	if playerData.isTrading and playerData.tradeId then
 		tradeSystem.endTrade(tradeSystem.trades[playerData.tradeId], false, player)
 	end
 	HouseSystem.new(player):removeHouse()

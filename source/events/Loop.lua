@@ -11,6 +11,8 @@ onEvent("Loop", function()
 		end
 	end
 	if ROOM.uniquePlayers >= room.requiredPlayers then
+		room.enoughPlayersAt = os_time()
+		room.lowPlayersSince = nil
 		if room.isInLobby then	
 			genMap()
 			removeTextArea(0, nil)
@@ -18,9 +20,18 @@ onEvent("Loop", function()
 		end
 	else
 		if not room.isInLobby then
-			genLobby()
-			removeTextArea(0, nil)
-			removeTextArea(1, nil)
+			room.lowPlayersSince = room.lowPlayersSince or os_time()
+			if os_time() - room.lowPlayersSince >= 45000 then
+				for name in next, ROOM.playerList do
+					if players[name] and players[name].dataLoaded then
+						savedata(name, true)
+					end
+				end
+				room.lowPlayersSince = nil
+				genLobby()
+				removeTextArea(0, nil)
+				removeTextArea(1, nil)
+			end
 		end
 	end
 end)

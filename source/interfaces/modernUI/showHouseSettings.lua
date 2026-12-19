@@ -79,7 +79,7 @@ modernUI.showHouseSettings = function(self)
 		images.icons[#images.icons+1] = addImage('172469fea71.jpg', '~25', 350, 317, player)
 		showTextArea(id..'892', '<p align="center"><b><fc><font size="14">'..translate('houseSettings_placeFurniture', player)..'\n', player, 350, 321, 100, 25, 0x24474D, 0x00ff00, 0, true, 
 			function()
-				removeTextArea(id..'892', player)
+				hideTextArea(id..'892', player)
 				if not playerFurnitures[index] then return end
 				if playerFurnitures[index].quanty <= 0 then return end
 				local x, y = ROOM.playerList[player].x, ROOM.playerList[player].y
@@ -136,7 +136,7 @@ modernUI.showHouseSettings = function(self)
 			respawnPlayer(player)
 			movePlayer(player, x, y, false)
 			buildModeImages.currentFurniture = nil
-			removeTextArea(id..'892', player)
+			hideTextArea(id..'892', player)
 		end
 
 		players[player].houseData.furnitures.stored = {}
@@ -157,8 +157,8 @@ modernUI.showHouseSettings = function(self)
 
 	local function closeExpansionMenu()
 		removeGroupImages(images.expansions)
-		removeTextArea(id..'889', player)
-		removeTextArea(id..'890', player)
+		hideTextArea(id..'889', player)
+		hideTextArea(id..'890', player)
 		updatePage(0)
 	end
 
@@ -316,7 +316,7 @@ modernUI.showHouseSettings = function(self)
 			removeGroupImages(images.icons)
 			removeGroupImages(images.pages)
 			for i = 895, 995 do
-				removeTextArea(id..i, player)
+				hideTextArea(id..i, player)
 			end
 			updateScrollbar()
 			showFurnitures()

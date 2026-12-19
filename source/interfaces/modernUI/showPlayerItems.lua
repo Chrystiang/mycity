@@ -200,6 +200,7 @@ modernUI.showPlayerItems = function(self, items, chest)
 									holdingImage = addImage(image, '$'..player, x, y)
 
 									local holdingTimer
+									local snowTimer
 									holdingTimer = addTimer(function()
 										if not playerData.holdingItem or not ROOM.playerList[player] then
 											removeTimer(holdingTimer)
@@ -214,9 +215,9 @@ modernUI.showPlayerItems = function(self, items, chest)
 												removeImage(holdingImage, false)
 												holdingImage = addImage(image, "$" .. player, x, y, nil, 1, 1, 0, 1, 0, 0, false)
 											end
-											if holdingItem == "bucket" and room.event:find('christmas') then
-												addTimer(function()
-													if not playerData.holdingItem then return end
+											if holdingItem == "bucket" and room.event:find('christmas') and not snowTimer then
+												snowTimer = addTimer(function()
+													if playerData.holdingItem ~= holdingItem then return end
 													if not checkItemAmount(holdingItem, 1, player) then return end
 													removeBagItem(holdingItem, 1, player)
 													addItem('snowBucket', 1, player, nil, true)

@@ -62,6 +62,7 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 		if not serverRequest and args[1] == 'Close' then Sound.play('close', player) end
 		hideTextAreaRange(ui_ID, 870, 1200, player)
 		removeGroupImages(playerData._modernUIImages[ui_ID])
+		playerData._modernUIImages[ui_ID] = nil
 		playerData._modernUIHistory[ui_ID] = nil
 
 		if args[3] ~= 'errorUI' then
@@ -140,6 +141,9 @@ onEvent("TextAreaCallback", function(id, player, callback, serverRequest)
 
 							job_updatePlayerStats(player, 9)
 							sideQuest_sendTrigger(player, 'deliver', 1)
+							if room.gameDayStep == 'night' then
+								sideQuest_sendTrigger(player, 'nightDelivery', 1)
+							end
 
 							for id, properties in next, players[player].questLocalData.other do 
 								if id:find('deliverOrder') then

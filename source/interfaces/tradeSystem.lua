@@ -211,6 +211,7 @@ tradeSystem.showPlayerItems = function(tradeInfo, player)
 end
 
 tradeSystem.endTrade = function(tradeInfo, cancelled, playerLeft)
+	if not tradeInfo then return end
 	tradeInfo.tradeData.finished = true
 	removeGroupImages(tradeInfo.groupImages.fixed)
 	removeGroupImages(tradeInfo.groupImages.temporary)
@@ -230,6 +231,9 @@ tradeSystem.endTrade = function(tradeInfo, cancelled, playerLeft)
 		for item, data in next, items do
 			removeGroupImages(data.images)
 		end
+	end
+	if tradeInfo.id then
+		tradeSystem.trades[tradeInfo.id] = nil
 	end
 end
 
@@ -275,7 +279,8 @@ tradeSystem.new = function(player1, player2)
 		if not players[player].inRoom then return alert_Error(tradingWith, 'trade_cancelled_title', 'trade_playerLeftRoom', player) end
 	end
 
-	tradeID = #tradeSystem.trades+1
+	tradeSystem.nextId = (tradeSystem.nextId or 0) + 1
+	local tradeID = tradeSystem.nextId
 	tradeSystem.trades[tradeID] = {
 		tradeData = {
 			finished = false,
@@ -309,6 +314,7 @@ tradeSystem.new = function(player1, player2)
 	}
 	
 	local tradeInfo = tradeSystem.trades[tradeID]
+	tradeInfo.id = tradeID
 	for player, tradingWith in next, {[player1] = player2, [player2] = player1} do
 		players[player].isTrading = tradingWith
 		players[player].tradeId = tradeID

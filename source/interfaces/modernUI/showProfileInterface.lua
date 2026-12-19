@@ -68,8 +68,8 @@ modernUI.profileInterface = function(self, target)
 				showTextArea(id..'931', '<textformat leftmargin="1" rightmargin="1">'..string.rep('\n', 10),
 					player, 480, 180 + args.y*17 -31, 150, nil, 0x432c04, 0x7a5817, 0, true,
 						function(player)
-							removeTextArea(id..'930')
-							removeTextArea(id..'931')
+							hideTextArea(id..'930')
+							hideTextArea(id..'931')
 						end)
 			end, {title = v, data = text_Jobs[v], y = i-1})
 	end
@@ -87,8 +87,8 @@ modernUI.profileInterface = function(self, target)
 					showTextArea(id..'931', '<textformat leftmargin="1" rightmargin="1">'..string.rep('\n', 10),
 						player, x+352+(i%5)*31, y + 109 + 30 + floor(i/5)*31, 150, nil, 0x432c04, 0x7a5817, 0, true,
 							function(player)
-								removeTextArea(id..'930')
-								removeTextArea(id..'931')
+								hideTextArea(id..'930')
+								hideTextArea(id..'931')
 							end)
 				end, {i = i})
 			i = i + 1

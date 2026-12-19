@@ -157,7 +157,7 @@ modernUI.showNPCShop = function(self, items, npc)
 			removeGroupImages(players[player]._modernUISelectedItemImages[1])
 			removeGroupImages(players[player]._modernUISelectedItemImages[3])
 			for i = 897, 1020 do
-				removeTextArea(id..i, player)
+				hideTextArea(id..i, player)
 			end
 			updateScrollbar()
 			showItems()

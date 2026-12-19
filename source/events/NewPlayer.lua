@@ -299,7 +299,7 @@ eventNewPlayer = function(player)
 		if not room.ordersStarted and next(gameNpcs.orders.canOrder) then
 			room.ordersStarted = true
 			for i = 1, 2 do
-				gameNpcs.setOrder(table_randomKey(gameNpcs.orders.canOrder))
+				gameNpcs.startNextOrder()
 			end
 		end
 	end)
