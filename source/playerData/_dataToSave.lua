@@ -4,6 +4,7 @@ flushPendingSaves = function()
 		local playerInfos = players[name]
 		if playerInfos and playerInfos._pendingSave and now - (playerInfos._lastSave or 0) >= 30000 then
 			savedata(name, true)
+			return
 		end
 	end
 end
@@ -99,22 +100,10 @@ savedata = function(name, forceSave)
 	playerData:set(name, 'chestStorageQuanty', chestStorageQuanty)
 
 	----------------------------- FURNITURES -----------------------------
-	local houseSaves = {}
 	local storedFurnitures = {}
 
-	for saveId, data in next, playerInfos.houseData.furnitures.placed do
-		houseSaves[saveId] = {}
-		local furnitureCounter = 0
-
-		for id, furnitureData in next, data do
-			furnitureCounter = furnitureCounter + 1
-			if furnitureCounter > maxPlacedFurnitures then break end
-
-			houseSaves[saveId][id] = {furnitureData.type * (furnitureData.mirrored and -1 or 1), furnitureData.x, furnitureData.y}
-		end
-	end
-
-	playerData:set(name, 'houseSaves', houseSaves)
+	playerData:set(name, 'houseFurnitures', furnitureCodec.encode(playerInfos.houseData.furnitures.placed, maxPlacedFurnitures))
+	playerData:set(name, 'houseSaves', {})
 
 	-- Save all furnitures bought
 	for _, v in next, playerInfos.houseData.furnitures.stored do
@@ -180,5 +169,12 @@ savedata = function(name, forceSave)
 	end
 	starIcons[2] = playerInfos.starIcons.selected
 
-	playerData:save(name)
+	local dump = playerData:dumpPlayer(name)
+	if #dump > 3100 then
+		chatMessage('<r>[Data] Your data is too big to be saved ('..#dump..'/3100). Try storing or selling some furnitures and items.', name)
+		return
+	elseif #dump > 2800 then
+		chatMessage('<j>[Data] Your data is almost full ('..#dump..'/3100).', name)
+	end
+	savePlayerData(name, dump)
 end

@@ -198,6 +198,13 @@ local playerData = DataHandler.new('myc', {
 		default = function()
 			return {}
 		end
+	},
+	houseFurnitures = {
+		index = 28,
+		type = 'string',
+		default = function()
+			return ''
+		end
 	}
 })
 

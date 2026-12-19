@@ -44,8 +44,17 @@ HouseSystem.genHouseFace = function(self, guest)
 	for i, v in next, ownerData.houseTerrain do
 		if v == 2 then
 			if ownerData.houseTerrainAdd[i] > 1 then
-				room.gardens[#room.gardens+1] = {owner = self.houseOwner, timer = os_time(), terrain = i, idx = terrainID, plant = ownerData.houseTerrainPlants[i]}
-				room.nextGardenCheck = 0
+				local tracked = false
+				for _, garden in next, room.gardens do
+					if garden.owner == self.houseOwner and garden.terrain == i then
+						tracked = true
+						break
+					end
+				end
+				if not tracked then
+					room.gardens[#room.gardens+1] = {owner = self.houseOwner, timer = os_time(), terrain = i, idx = terrainID, plant = ownerData.houseTerrainPlants[i]}
+					room.nextGardenCheck = 0
+				end
 			end
 		end
 	end
