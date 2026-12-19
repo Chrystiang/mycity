@@ -26,7 +26,7 @@ modernUI.showRecipes = function(self)
 					function(player, i)
 						removeGroupImages(players[player]._modernUISelectedItemImages[1])
 						for i = 935, 945 do 
-							removeTextArea(id..i, player)
+							hideTextArea(id..i, player)
 						end
 						local selectedQuanty = 1
 						local name = translate('item_'..recipeName, player)
@@ -76,6 +76,12 @@ modernUI.showRecipes = function(self)
 
 							addItem(recipeName, 1, player, nil, true)
 							Sound.play('cook', player)
+							for ingredient in next, recipes[recipeName].require do
+								if ingredient:find('fish_') then
+									sideQuest_sendTrigger(player, 'cookWithFish', 1)
+									break
+								end
+							end
 
 							if players[player].job == 'chef' then
 								job_updatePlayerStats(player, 10)
@@ -120,7 +126,7 @@ modernUI.showRecipes = function(self)
 			removeGroupImages(players[player]._modernUISelectedItemImages[3])
 			for i = 890, 958 do 
 				if i ~= 896 then
-					removeTextArea(id..i, player)
+					hideTextArea(id..i, player)
 				end
 			end
 			updateScrollbar()
