@@ -38,6 +38,9 @@ end
 
 giveDiamond = function(amount, name)
 	players[name].sideQuests[4] = players[name].sideQuests[4] + amount
+	if amount < 0 then
+		sideQuest_sendTrigger(name, 'diamondSpending', -amount)
+	end
 
 	updateCurrencies(name)
 	savedata(name)
