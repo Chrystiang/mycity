@@ -1,3 +1,12 @@
+maxBagLimit = 100
+
+bagUpgradePrice = function(currentLimit)
+	if currentLimit < 70 then
+		return 5000
+	end
+	return floor(100000 * 2 ^ ((currentLimit - 70) / 5))
+end
+
 addItem = function(item, amount, player, coin, notify)
 	local id = bagItems[item].id
 	if not coin then coin = 0 end

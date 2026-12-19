@@ -278,16 +278,18 @@ eventNewPlayer = function(player)
 		gameNpcs.addCharacter('Gominha', '17958aa45ec.png', player, 4300, 153, {look = "176;71_f0099+0,0,5,0,17,0,28,6,0", female = true, lookAtPlayer = true, sellingItems = true}, -1, nil, nil, nil, -1)
 		gameNpcs.addCharacter('Daniel', '17a8c3dd9e5.png', player, 5530, 7658, {title = 502, look = "1;61_b4fa,0,5_acff+0,19,0,0,0,2,0", lookLeft = true, endEvent = 
 			function(player)
-				if players[player].bagLimit >= 70 then return alert_Error(player, 'error', 'error_maxBagStorage') end
+				if players[player].bagLimit >= maxBagLimit then return alert_Error(player, 'error', 'error_maxBagStorage') end
+				local price = bagUpgradePrice(players[player].bagLimit)
 				local Gui = modernUI.new(player, 240, 170, translate('upgradeBag', player), translate('upgradeBagText', player):format(players[player].bagLimit + 5))
 				Gui:build()
 				Gui:addConfirmButton(function()
-					if players[player].coins < 5000 then return alert_Error(player, 'error', 'error_insufficientCoins') end
-					if players[player].bagLimit >= 70 then return alert_Error(player, 'error', 'error_maxBagStorage') end
+					local currentPrice = bagUpgradePrice(players[player].bagLimit)
+					if players[player].bagLimit >= maxBagLimit then return alert_Error(player, 'error', 'error_maxBagStorage') end
+					if players[player].coins < currentPrice then return alert_Error(player, 'error', 'error_insufficientCoins') end
 
 					players[player].bagLimit = players[player].bagLimit + 5
-					giveCoin(-5000, player)
-					end, translate('confirmButton_BuyBagUpgrade', player):format('<fc>$5000</fc>'), 200)
+					giveCoin(-currentPrice, player)
+					end, translate('confirmButton_BuyBagUpgrade', player):format('<fc>$'..price..'</fc>'), 200)
 			end})
 		gameNpcs.addCharacter('Sonic', '17a8c3dd9e5.png', player, 11000, 7677, {title = 54, look = "1;11,0,0,0,0,0,0,0,0", lookAtPlayer = true})
 
